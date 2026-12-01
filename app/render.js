@@ -1,4 +1,4 @@
-// Builds result cards with DOM calls only (never innerHTML): captions are untrusted text.
+// Builds the grid of icon-box tiles with DOM calls only: captions are untrusted text.
 (function (root) {
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -7,48 +7,45 @@
     return node;
   };
 
-  const safeUrl = (url) => (/^https:\/\/(www\.)?instagram\.com\//.test(url) ? url : null);
+  function badge(hasRecipe) {
+    return el("span", hasRecipe ? "badge ok" : "badge teaser",
+      hasRecipe ? "Recipe in caption" : "Recipe on the post");
+  }
 
-  function captionNode(caption, terms) {
-    const box = el("p", "caption");
-    for (const part of RR.highlight(caption, terms)) {
-      box.append(part.hit ? el("mark", "", part.text) : document.createTextNode(part.text));
-    }
+  function hue(owner) {
+    let sum = 0;
+    for (const ch of owner || "?") sum += ch.charCodeAt(0);
+    return "h" + (sum % 6);
+  }
+
+  function cover(post, big) {
+    const box = el("span", `thumb ${hue(post.owner)}${big ? " big" : ""}`);
+    box.append(el("span", "reel", "▶ Reel"));
+    box.append(el("span", "food", RR.emoji(post.caption)));
+    box.append(el("span", "cover-title", RR.title(post.caption)));
+    box.append(el("span", "cover-by", "@" + (post.owner || "unknown")));
     return box;
   }
 
-  function card(result, terms) {
+  function tile(result, terms) {
     const { post, hasRecipe } = result;
-    const article = el("article", "post");
-    const head = el("header", "post-head");
-    head.append(el("span", "avatar", (post.owner || "?")[0].toUpperCase()));
-    const who = el("div", "who");
-    who.append(el("strong", "", post.owner || "unknown"), el("small", "", post.savedAt));
-    head.append(who);
-    head.append(el("span", hasRecipe ? "badge ok" : "badge teaser",
-      hasRecipe ? "Recipe in caption" : "Full recipe not in caption"));
-    article.append(head, captionNode(post.caption, terms));
-    const href = safeUrl(post.url);
-    if (!hasRecipe && !post.sample) {
-      article.append(el("p", "hint", "The cook kept the recipe on the post. Open it to see more."));
-    }
-    if (post.sample) {
-      article.append(el("p", "hint", "Sample post: there is no real Instagram link to open."));
-    } else if (href) {
-      const link = el("a", "open", "Open the original post");
-      link.href = href;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      article.append(link);
-    }
-    return article;
+    const item = el("li", "tile");
+    const label = `${RR.title(post.caption)} by ${post.owner || "unknown"}`;
+    const open = el("button", "tile-open");
+    open.type = "button";
+    open.setAttribute("aria-label", `Open recipe: ${label}`);
+    open.addEventListener("click", () => RR.openDetail(result, terms));
+    const meta = el("span", "meta");
+    meta.append(badge(hasRecipe), el("span", "by", "Tap for the recipe"));
+    item.append(cover(post), meta, open);
+    return item;
   }
 
-  function renderResults(container, found) {
-    container.replaceChildren();
-    for (const result of found.results) container.append(card(result, found.terms));
+  function renderResults(list, results, terms, append) {
+    if (!append) list.replaceChildren();
+    const fresh = results.map((result) => tile(result, terms));
+    list.append(...fresh);
   }
 
-  const api = { renderResults, el };
-  root.RR = Object.assign(root.RR || {}, api);
+  root.RR = Object.assign(root.RR || {}, { renderResults, el, badge, cover });
 })(self);

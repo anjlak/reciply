@@ -48,10 +48,12 @@ a link back to the post and the recipe text from its caption.</p>
 <ul>
 <li>In: <strong>Upload guide and file upload</strong>: nothing else works without the user&#39;s own data.</li>
 <li>In: <strong>Ingredient search</strong>: the core job, matched on caption text, ignoring filler words.</li>
-<li>In: <strong>Result cards</strong>: owner, caption recipe, post link, and a &quot;full recipe not in caption&quot;
-badge on teaser posts.</li>
+<li>In: <strong>Reel-style recipe tiles</strong>: a cover with a food icon, title and cook, then a recipe view
+with the caption recipe, the Instagram link, a &quot;Watch on Instagram&quot; button, and a badge on
+posts whose recipe is not in the caption.</li>
 <li>Left out: accounts and servers (privacy, and static hosting has no backend); reading the
-full zip; photo and video thumbnails; saving favourites; recipe de-duplication; AI search.</li>
+full zip; real video thumbnails (the export has none and Instagram&#39;s
+embeds do not load reliably); saving favourites; recipe de-duplication; AI search.</li>
 </ul>
 <h2>Checks</h2>
 <ol>
@@ -59,22 +61,23 @@ full zip; photo and video thumbnails; saving favourites; recipe de-duplication; 
 <li>Uploading a wrong file shows a clear error and lets the user try again.</li>
 <li>Searching &quot;salmon&quot; lists the saved posts whose caption mentions salmon, each with a link.</li>
 <li>A result with a real recipe shows the caption text; a teaser shows the badge.</li>
+<li>Tapping a tile shows the Instagram link, and &quot;Watch on Instagram&quot; opens the post.</li>
 <li>Everything works on a phone and with the keyboard only.</li>
 </ol>
 <h2>Accessibility</h2>
 <p>Large tap targets, visible focus, labelled search box and file input, errors announced in
-text, and colours with enough contrast in light and dark mode.</p>
+text, and colours with enough contrast on the dark theme.</p>
 <h2>Publishing</h2>
 <p>Static site on GitHub Pages, public, no cost. Sample data for demos is fictional only; real
 exports stay on the user&#39;s device.</p>
 <h2>Next improvement</h2>
-<p>Read the whole export zip in the browser and show post thumbnails.</p>
+<p>Read the whole export zip in the browser and find a reliable source of real thumbnails.</p>
 <h2>Test log</h2>
 <p>No peer test has happened yet. This is the review by the builder&#39;s AI assistant, not a person.</p>
 <ul>
 <li>Date: 2026-12-01. Tester: AI assistant (not a peer test). Task: find a salmon recipe and open
 the original post, using the sample data.</li>
-<li>Checks 1 to 4 passed. Check 5 passed for labelled controls and keyboard order.</li>
+<li>Checks 1 to 4 passed. The phone-and-keyboard check (now check 6) passed for labelled controls and keyboard order.</li>
 <li>Finding: sample cards linked to made-up Instagram addresses, so &quot;open the original post&quot;
 led to a dead page.</li>
 <li>Fix: sample posts now say there is no real link to open. Real exports are unchanged.</li>

@@ -14,7 +14,7 @@
   <span aria-current="page">App</span>
 </nav>
 <header class="hero">
-  <h1>Recipe <span>Ripper</span> 🍳</h1>
+  <h1 class="logo"><span class="mark" aria-hidden="true">R</span>Recipe Ripper</h1>
   <p>Rip the recipes out of your Instagram saves. Tell us what's in the fridge.</p>
 </header>
 <main>
@@ -45,7 +45,7 @@
         Drop <code>saved_posts.html</code> here or choose it</label>
       <input id="file" type="file" accept=".html,text/html">
     </div>
-    <p class="privacy">🔒 Your file is read in this browser only. Nothing is uploaded.</p>
+    <p class="privacy">Your file is read in this browser only and never uploaded.</p>
     <button id="sample" type="button" class="link-btn">No export handy? Try sample data</button>
     <p id="status" role="status" aria-live="polite"></p>
   </section>
@@ -58,13 +58,29 @@
     </form>
     <div id="ideas" class="ideas" aria-label="Ingredient ideas"></div>
     <p id="count" role="status" aria-live="polite"></p>
-    <div id="results" class="feed"></div>
+    <ul id="results" class="grid"></ul>
+    <button id="more" type="button" class="more" hidden>Show more recipes</button>
   </section>
 </main>
+<dialog id="detail" aria-labelledby="d-title">
+  <button id="d-close" type="button" class="x" aria-label="Close recipe">&times;</button>
+  <div id="d-media" class="d-media"></div>
+  <div class="d-body">
+    <h3 id="d-title"></h3>
+    <p id="d-by" class="by"></p>
+    <p id="d-badge"></p>
+    <div id="d-cap"></div>
+    <p id="d-note" class="hint" hidden>Sample post: there is no real Instagram video.</p>
+    <p id="d-link" class="link-line"></p>
+    <a id="d-open" class="go open" target="_blank" rel="noopener noreferrer">Watch on Instagram</a>
+  </div>
+</dialog>
 <script src="parse.js"></script>
 <script src="search.js"></script>
+<script src="post.js"></script>
 <script src="sample.js"></script>
 <script src="render.js"></script>
+<script src="detail.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
