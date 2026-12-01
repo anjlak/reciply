@@ -43,7 +43,18 @@
     return found ? found[1] : "\u{1F37D}️";
   }
 
-  const api = { safeUrl, embedUrl, title, emoji };
+  function code(url) {
+    const found = parts(url);
+    return found ? found.code : null;
+  }
+
+  function codeFromFile(name) {
+    const base = String(name || "").split(/[\\/]/).pop();
+    const found = /^([\w-]+)\.(jpe?g|png|webp)$/i.exec(base);
+    return found ? found[1] : null;
+  }
+
+  const api = { safeUrl, embedUrl, title, emoji, code, codeFromFile };
   if (typeof module !== "undefined") module.exports = api;
   else root.RR = Object.assign(root.RR || {}, api);
 })(typeof self !== "undefined" ? self : globalThis);

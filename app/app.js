@@ -76,6 +76,8 @@
     runSearch("");
     $("q").focus();
   });
+  RR.getPosts = () => posts;
+  document.addEventListener("reciply:thumbs", () => runSearch($("q").value));
   RR.onForget(() => {
     posts = [];
     clearResults();
@@ -89,12 +91,4 @@
   const kept = RR.store.load();
   if (kept) load(kept.posts, "", true);
   RR.refreshRemembered(false);
-  const drop = $("drop");
-  for (const type of ["dragover", "dragleave", "drop"]) {
-    drop.addEventListener(type, (e) => {
-      e.preventDefault();
-      drop.classList.toggle("over", type === "dragover");
-      if (type === "drop") readFile(e.dataTransfer.files[0]);
-    });
-  }
 })();

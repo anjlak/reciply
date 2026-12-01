@@ -19,9 +19,16 @@
   }
 
   function cover(post, big) {
-    const box = el("span", `thumb ${hue(post.owner)}${big ? " big" : ""}`);
+    const src = RR.thumbUrl(RR.code(post.url));
+    const box = el("span", `thumb ${hue(post.owner)}${big ? " big" : ""}${src ? " photo" : ""}`);
+    if (src) {
+      const img = el("img");
+      img.src = src;
+      img.alt = "";
+      box.append(img);
+    }
     box.append(el("span", "reel", "▶ Reel"));
-    box.append(el("span", "food", RR.emoji(post.caption)));
+    if (!src) box.append(el("span", "food", RR.emoji(post.caption)));
     return box;
   }
 

@@ -12,6 +12,7 @@
     button.type = "button";
     button.addEventListener("click", () => {
       root.RR.store.clear();
+      root.RR.thumbs.clear().then(() => document.dispatchEvent(new Event("reciply:thumbs")));
       onForget();
       refresh(false);
     });
