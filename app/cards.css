@@ -1,16 +1,25 @@
 #form { display: flex; gap: 0.5rem; }
-#q { flex: 1; min-width: 0; font: inherit; padding: 0.85rem 1.2rem; border-radius: 999px;
-  border: 2px solid var(--line); background: #fff; color: var(--ink); }
+.field { position: relative; flex: 1; min-width: 0; display: flex; }
+#q { flex: 1; min-width: 0; font: inherit; padding: 0.85rem 2.8rem 0.85rem 1.2rem;
+  border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
 #q:focus { border-color: var(--indigo); }
+#clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%);
+  width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: var(--cream);
+  color: var(--ink); font-size: 1.3rem; cursor: pointer; }
+.row-label { margin: 0.9rem 0 0; font-size: 0.85rem; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.02em; }
 .go { border: 0; border-radius: 999px; padding: 0 1.5rem; font: inherit; font-weight: 700;
   color: #fff; background: var(--indigo); cursor: pointer; min-height: 3rem;
   display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .go:hover { background: var(--indigo-dark); }
-.ideas { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.9rem 0.2rem 0.4rem; }
+.ideas { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.5rem 0.2rem 0.3rem;
+  scrollbar-width: none; }
+.ideas::-webkit-scrollbar { display: none; }
 .chip { flex: none; font: inherit; cursor: pointer; color: var(--ink); background: var(--cream);
   border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 1rem;
   min-height: 2.6rem; display: flex; align-items: center; gap: 0.4rem; }
 .chip:hover { border-color: var(--indigo); transform: translateY(-2px); }
+.chip[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: #fff; }
 .grid { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -34,8 +43,5 @@
 .badge.ok { color: var(--mint); } .badge.teaser { color: var(--amber); }
 .tile-open { position: absolute; inset: 0; width: 100%; background: none; border: 0;
   border-radius: 1.2rem; cursor: pointer; }
-.more { display: block; margin: 1.2rem auto 0; font: inherit; font-weight: 700; cursor: pointer;
-  color: var(--indigo); background: #fff; border: 2px solid var(--indigo);
-  border-radius: 999px; padding: 0.65rem 1.6rem; }
-.more:hover { background: var(--cream); }
 mark { background: var(--mark); color: inherit; border-radius: 0.2em; padding: 0 0.1em; }
+@media (min-width: 800px) { .ideas { flex-wrap: wrap; overflow: visible; } }

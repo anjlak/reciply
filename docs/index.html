@@ -47,7 +47,8 @@ a link back to the post and the recipe text from its caption.</p>
 <h2>First release</h2>
 <ul>
 <li>In: <strong>Upload guide and file upload</strong>: nothing else works without the user&#39;s own data.</li>
-<li>In: <strong>Ingredient search</strong>: the core job, matched on caption text, ignoring filler words.</li>
+<li>In: <strong>Ingredient and dish search</strong>: the core job, matched on caption text, with groups such
+as desserts, breakfast and curries, results as you type, and one-tap type chips.</li>
 <li>In: <strong>Reel-style recipe tiles</strong>: a cover with a food icon, title and cook, then a recipe view
 with the caption recipe, the Instagram link, a &quot;Watch on Instagram&quot; button, and a badge on
 posts whose recipe is not in the caption.</li>
@@ -59,13 +60,16 @@ embeds do not load reliably); saving favourites; recipe de-duplication; AI searc
 <ol>
 <li>Uploading a valid <code>saved_posts.html</code> shows the number of saved posts found.</li>
 <li>Uploading a wrong file shows a clear error and lets the user try again.</li>
-<li>Searching &quot;salmon&quot; lists the saved posts whose caption mentions salmon, each with a link.</li>
+<li>Searching &quot;salmon&quot; lists the saved posts whose caption mentions salmon, each with a link.
+Searching &quot;desserts&quot; also lists cake, brownie, kulfi and similar posts, and typing
+searches as you go.</li>
 <li>A result with a real recipe shows the caption text; a teaser shows the badge.</li>
 <li>Tapping a tile shows the Instagram link, and &quot;Watch on Instagram&quot; opens the post.</li>
 <li>Everything works on a phone and with the keyboard only.</li>
 </ol>
 <h2>Accessibility</h2>
-<p>Warm light theme with large tap targets, visible focus, a labelled search box and file
+<p>Mobile first with a bottom tab bar (Import, Find) that becomes a top bar on wide screens.
+Warm light theme with large tap targets, visible focus, a labelled search box and file
 input, errors announced in text, and dark text on light cards for strong contrast.</p>
 <h2>Publishing</h2>
 <p>Static site on GitHub Pages, public, no cost. Sample data for demos is fictional only; real

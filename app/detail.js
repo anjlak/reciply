@@ -31,7 +31,8 @@
       if (!embed) return play.replaceWith(RR.el("p", "no-video",
         "Sample post: there is no real video. Upload your own export to play real reels."));
       $("d-media").replaceChildren(player(embed));
-      $("d-note2").hidden = false;
+      $("d-note").textContent = "Video not showing? Use Watch on Instagram below.";
+      $("d-note").hidden = false;
     });
     return [cover, play];
   }
@@ -40,12 +41,12 @@
     const { post, hasRecipe } = result;
     const link = post.sample ? null : RR.safeUrl(post.url);
     const embed = post.sample ? null : RR.embedUrl(post.url);
-    $("d-note2").hidden = true;
     $("d-title").textContent = RR.title(post.caption);
     $("d-by").textContent = "@" + (post.owner || "unknown");
     $("d-badge").replaceChildren(RR.badge(hasRecipe));
     $("d-cap").replaceChildren(captionNode(post.caption, terms));
     $("d-media").replaceChildren(...media(post, embed));
+    $("d-note").textContent = "Sample post: there is no real Instagram video.";
     $("d-note").hidden = !post.sample;
     const where = $("d-link");
     where.replaceChildren();

@@ -1,0 +1,25 @@
+/* Mobile first: a bottom tab bar. From 800px the same nav becomes pills along the top. */
+nav[aria-label="Product"] { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: #fffdf9;
+  border-top: 1px solid #eadfcf; padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -6px 20px #5a2d0a1f; }
+nav[aria-label="Product"] > * { display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 0.15rem; min-height: 3.8rem; padding: 0.4rem 0.2rem;
+  font: inherit; font-size: 0.74rem; color: #645c7a; text-decoration: none;
+  background: none; border: 0; cursor: pointer; }
+nav[aria-label="Product"] svg { width: 1.5rem; height: 1.5rem; fill: none;
+  stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+nav[aria-label="Product"] [aria-current] { color: #3d34a5; font-weight: 700; }
+nav[aria-label="Product"] [aria-current] svg { stroke-width: 2.6; }
+body { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
+@media (min-width: 800px) {
+  nav[aria-label="Product"] { position: static; display: flex; justify-content: center;
+    gap: 0.4rem; background: none; border: 0; box-shadow: none; padding: 0.8rem 1rem 0; }
+  nav[aria-label="Product"] > * { flex-direction: row; min-height: 0; padding: 0.35rem 1rem;
+    border-radius: 999px; font-size: 0.92rem; color: #241d3b; }
+  nav[aria-label="Product"] > a:hover, nav[aria-label="Product"] > button:hover {
+    background: #ffffff66; }
+  nav[aria-label="Product"] [aria-current] { background: #fffdf9; color: #241d3b; }
+  nav[aria-label="Product"] svg { display: none; }
+  body { padding-bottom: 0; }
+}

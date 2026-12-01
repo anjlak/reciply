@@ -1,27 +1,31 @@
 // Wires the page: upload -> parse -> search -> tiles. Your file stays in the browser.
 (function () {
   const $ = (id) => document.getElementById(id);
-  const PAGE = 12;
-  const IDEAS = [["\u{1F41F}", "salmon"], ["\u{1F357}", "chicken"], ["\u{1F95A}", "eggs"],
-    ["\u{1F35D}", "pasta"], ["\u{1F9C0}", "paneer"], ["\u{1FAD8}", "chickpeas"],
-    ["\u{1F954}", "potato"]];
   let posts = [];
-  let found = { terms: [], results: [] };
-  let shown = 0;
+  let timer = 0;
 
   function say(id, text, isError) {
     $(id).textContent = text;
     $(id).classList.toggle("error", Boolean(isError));
   }
 
+  function clearResults() {
+    $("results").replaceChildren();
+    say("count", "");
+    RR.setActiveChip("");
+  }
+
   function load(list, label) {
     posts = list;
-    $("search-area").hidden = false;
-    $("results").replaceChildren();
-    $("more").hidden = true;
-    say("status", `Found ${list.length} saved posts${label}. What's in your fridge?`);
-    say("count", "");
-    $("q").focus();
+    $("find-empty").hidden = true;
+    $("find-body").hidden = false;
+    $("q").value = "";
+    $("clear").hidden = true;
+    clearResults();
+    say("status", `Found ${list.length} saved posts${label}.`);
+    say("count", `${list.length} saved posts${label} ready. Pick a type or type an ingredient.`);
+    RR.showScreen("find");
+    if (window.matchMedia("(min-width: 800px)").matches) $("q").focus();
   }
 
   function readFile(file) {
@@ -37,35 +41,39 @@
     reader.readAsText(file);
   }
 
-  function showMore(append) {
-    const next = found.results.slice(shown, shown + PAGE);
-    RR.renderResults($("results"), next, found.terms, append);
-    shown += next.length;
-    $("more").hidden = shown >= found.results.length;
+  function runSearch(query) {
+    $("clear").hidden = !query;
+    const found = RR.search(posts, query);
+    RR.renderResults($("results"), found.results, found.marks, false);
+    RR.setActiveChip(query.trim().toLowerCase());
+    if (!query.trim()) return clearResults();
+    if (!found.terms.length) return say("count", "Type an ingredient or a dish.", true);
+    const n = found.results.length;
+    const what = query.trim().toLowerCase();
+    say("count", n ? `${n} saved ${n === 1 ? "recipe" : "recipes"} for ${what}`
+      : `No saved posts match ${what}. Try another word.`);
   }
 
-  function runSearch(query) {
-    found = RR.search(posts, query);
-    shown = 0;
-    showMore(false);
-    if (!found.terms.length) return say("count", "Type an ingredient, like salmon.", true);
-    const n = found.results.length;
-    const list = found.terms.join(", ");
-    say("count", n ? `${n} saved ${n === 1 ? "recipe" : "recipes"} with ${list}`
-      : `No saved posts mention ${list}. Try another ingredient.`);
+  function pick(word) {
+    $("q").value = word;
+    runSearch(word);
+    $("count").scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
   $("file").addEventListener("change", (e) => readFile(e.target.files[0]));
   $("sample").addEventListener("click", () => load(RR.SAMPLE_POSTS, " (sample data)"));
-  $("more").addEventListener("click", () => showMore(true));
   $("form").addEventListener("submit", (e) => { e.preventDefault(); runSearch($("q").value); });
-  for (const [icon, word] of IDEAS) {
-    const chip = RR.el("button", "chip");
-    chip.type = "button";
-    chip.append(RR.el("span", "ico", icon), document.createTextNode(word));
-    chip.addEventListener("click", () => { $("q").value = word; runSearch(word); });
-    $("ideas").append(chip);
-  }
+  $("q").addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => runSearch($("q").value), 250);
+  });
+  $("clear").addEventListener("click", () => {
+    $("q").value = "";
+    runSearch("");
+    $("q").focus();
+  });
+  RR.buildChips($("types"), RR.TYPES, pick);
+  RR.buildChips($("ideas"), RR.INGREDIENTS, pick);
   const drop = $("drop");
   for (const type of ["dragover", "dragleave", "drop"]) {
     drop.addEventListener(type, (e) => {

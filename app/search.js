@@ -34,19 +34,44 @@
     return cues >= 2 && !(TEASER.test(caption) && cues < 4);
   }
 
+  const cats = typeof module !== "undefined" ? require("./categories.js") : root.RR;
+
+  function expand(term) {
+    const list = cats.groupFor(term) || [term];
+    const singles = new Set(list.includes(term) ? [term] : []);
+    const phrases = [];
+    for (const word of list) {
+      if (word.includes(" ")) phrases.push(word);
+      else singles.add(stem(word));
+    }
+    return { singles, phrases };
+  }
+
+  function countMatches(group, words, lower) {
+    let count = 0;
+    for (const single of group.singles) if (words.has(single)) count += 1;
+    for (const phrase of group.phrases) if (lower.includes(phrase)) count += 1;
+    return count;
+  }
+
   function search(posts, query) {
     const terms = queryTerms(query);
-    if (!terms.length) return { terms, results: [] };
+    if (!terms.length) return { terms, marks: [], results: [] };
+    const groups = terms.map(expand);
+    const marks = [...new Set(groups.flatMap((g) => [...g.singles, ...g.phrases.flatMap(
+      (phrase) => phrase.split(" ").map(stem))]))];
     const results = [];
     for (const post of posts) {
       const words = new Set((post.caption.match(WORD) || []).map(stem));
-      const hits = terms.filter((t) => words.has(t));
-      if (hits.length) {
-        results.push({ post, hits, hasRecipe: hasRecipe(post.caption) });
-      }
+      const lower = post.caption.toLowerCase();
+      const counts = groups.map((g) => countMatches(g, words, lower));
+      const hits = terms.filter((term, i) => counts[i] > 0);
+      if (!hits.length) continue;
+      const score = hits.length * 100 + counts.reduce((a, b) => a + b, 0);
+      results.push({ post, hits, score, hasRecipe: hasRecipe(post.caption) });
     }
-    results.sort((a, b) => b.hits.length - a.hits.length || b.hasRecipe - a.hasRecipe);
-    return { terms, results };
+    results.sort((a, b) => b.score - a.score || b.hasRecipe - a.hasRecipe);
+    return { terms, marks, results };
   }
 
   function highlight(text, terms) {

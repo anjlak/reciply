@@ -22,6 +22,12 @@
         "1 tsp turmeric.\n" +
         "Method: boil the tomatoes 5 minutes, make a coarse paste, then temper and simmer.\n\n" +
         "(Short summary. This is a real public reel, so the video plays.)" },
+    { url: u("SAMPLE0006"), owner: "sample.sweets.sia", name: "Sample Sia", savedAt: "Sample",
+      caption: "Molten chocolate cakes\n\nIngredients: 100g dark chocolate, 100g butter, 2 eggs, " +
+        "50g sugar, 2 tbsp flour.\nMethod: melt, whisk, bake 10 minutes at 200C." },
+    { url: u("SAMPLE0007"), owner: "sample.sweets.dev", name: "Sample Dev", savedAt: "Sample",
+      caption: "No-churn mango ice cream. 2 cups cream, 1 tin condensed milk, 2 mangoes. " +
+        "Whip, fold, freeze overnight." },
     { url: u("SAMPLE0005"), owner: "sample.travel.tia", name: "Sample Tia", savedAt: "Sample",
       caption: "Our trip to the coast. Best sunsets ever." },
   ].map(mark);

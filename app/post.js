@@ -26,13 +26,15 @@
 
   const FOODS = [
     [/salmon|fish|tuna|cod|prawn|shrimp/i, "\u{1F41F}"], [/chicken|turkey/i, "\u{1F357}"],
-    [/beef|steak|lamb|mince|burger/i, "\u{1F969}"], [/egg|omelet/i, "\u{1F95A}"],
+    [/beef|steak|lamb|mince|burger/i, "\u{1F969}"],
+    [/ice cream|kulfi|gelato|sorbet/i, "\u{1F368}"],
+    [/cake|cookie|bake|brownie|dessert|chocolate|laddu|tiramisu/i, "\u{1F370}"],
+    [/egg|omelet/i, "\u{1F95A}"],
     [/pasta|noodle|spaghetti|ramen/i, "\u{1F35D}"], [/pizza/i, "\u{1F355}"],
     [/paneer|cheese/i, "\u{1F9C0}"], [/rice|biryani|sushi/i, "\u{1F35A}"],
     [/curry|dal|chickpea|lentil/i, "\u{1F35B}"], [/potato|fries/i, "\u{1F954}"],
     [/salad|spinach|veg|broccoli|avocado/i, "\u{1F957}"], [/soup|stew|rasam/i, "\u{1F372}"],
     [/tomato/i, "\u{1F345}"],
-    [/cake|cookie|bake|brownie|dessert|chocolate/i, "\u{1F370}"],
     [/bread|toast/i, "\u{1F35E}"],
   ];
 
