@@ -15,14 +15,14 @@
     RR.setActiveChip("");
   }
 
-  function load(list, label) {
+  function load(list, label, welcome) {
     posts = list;
     $("find-empty").hidden = true;
     $("find-body").hidden = false;
-    $("q").value = "";
-    $("clear").hidden = true;
+    $("q").value = ""; $("clear").hidden = true;
     clearResults();
-    say("status", `Found ${list.length} saved posts${label}.`);
+    say("status", welcome ? `Welcome back. ${list.length} saved posts loaded from this device.`
+      : `Found ${list.length} saved posts${label}.`);
     say("count", `${list.length} saved posts${label} ready. Pick a type or type an ingredient.`);
     RR.showScreen("find");
     if (window.matchMedia("(min-width: 800px)").matches) $("q").focus();
@@ -33,7 +33,11 @@
     const reader = new FileReader();
     reader.onload = () => {
       const list = RR.parseSavedPosts(String(reader.result));
-      if (list.length) return load(list, "");
+      if (list.length) {
+        const saved = RR.store.save(list);
+        load(list, "");
+        return RR.refreshRemembered(!saved);
+      }
       const msg = "That doesn't look like saved_posts.html. Check the steps and try again.";
       say("status", msg, true);
     };
@@ -72,8 +76,19 @@
     runSearch("");
     $("q").focus();
   });
+  RR.onForget(() => {
+    posts = [];
+    clearResults();
+    $("find-empty").hidden = false;
+    $("find-body").hidden = true;
+    say("status", "Removed from this device.");
+    RR.showScreen("import");
+  });
   RR.buildChips($("types"), RR.TYPES, pick);
   RR.buildChips($("ideas"), RR.INGREDIENTS, pick);
+  const kept = RR.store.load();
+  if (kept) load(kept.posts, "", true);
+  RR.refreshRemembered(false);
   const drop = $("drop");
   for (const type of ["dragover", "dragleave", "drop"]) {
     drop.addEventListener(type, (e) => {

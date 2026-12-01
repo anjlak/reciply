@@ -37,3 +37,4 @@ code { background: var(--cream); padding: 0.1em 0.35em; border-radius: 0.3em; fo
 a { color: var(--indigo); }
 :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.remembered .link-btn { padding: 0 0.2rem; font-size: inherit; }
