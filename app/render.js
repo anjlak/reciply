@@ -22,8 +22,6 @@
     const box = el("span", `thumb ${hue(post.owner)}${big ? " big" : ""}`);
     box.append(el("span", "reel", "▶ Reel"));
     box.append(el("span", "food", RR.emoji(post.caption)));
-    box.append(el("span", "cover-title", RR.title(post.caption)));
-    box.append(el("span", "cover-by", "@" + (post.owner || "unknown")));
     return box;
   }
 
@@ -36,7 +34,8 @@
     open.setAttribute("aria-label", `Open recipe: ${label}`);
     open.addEventListener("click", () => RR.openDetail(result, terms));
     const meta = el("span", "meta");
-    meta.append(badge(hasRecipe), el("span", "by", "Tap for the recipe"));
+    meta.append(el("strong", "name", RR.title(post.caption)),
+      el("span", "by", "@" + (post.owner || "unknown")), badge(hasRecipe));
     item.append(cover(post), meta, open);
     return item;
   }

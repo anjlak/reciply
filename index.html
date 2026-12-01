@@ -3,26 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recipe ripper</title>
+<title>Reciply</title>
 <style>
-:root { color-scheme: light dark; --accent: #0a5c36; }
-body { font: 1.1rem/1.6 system-ui, sans-serif; margin: 0; padding: 1rem; }
-main, nav { max-width: 40rem; margin: 0 auto; }
-nav { display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #8884; }
-nav a, nav [aria-current] { padding: 0.5rem 0; }
-nav [aria-current] { font-weight: 700; }
-.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
-.button { background: var(--accent); color: #fff; padding: 0.9rem 1.4rem; font-weight: 600;
-  border-radius: 0.5rem; text-decoration: none; }
-.button:hover, .button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+:root { color-scheme: light; --indigo: #3d34a5; --ink: #241d3b; }
+body { margin: 0; min-height: 100vh; background: #e9a35f; color: var(--ink);
+  font: 1.1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+nav { display: flex; gap: 0.4rem; justify-content: center; padding: 0.8rem 1rem 0; }
+nav a, nav [aria-current] { padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.92rem;
+  text-decoration: none; color: var(--ink); }
+nav [aria-current] { background: #fffdf9; font-weight: 700; }
+main { max-width: 38rem; margin: 3rem auto; padding: 0 1rem; text-align: center; }
+h1 { margin: 0; font: italic 700 clamp(3rem, 14vw, 5rem)/1 Georgia, serif; color: #2c2580; }
+p.lead { font: 1.4rem/1.4 Georgia, serif; margin: 1rem 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  margin-top: 2rem; }
+.button { background: var(--indigo); color: #fff; padding: 0.9rem 1.6rem; font-weight: 700;
+  border-radius: 999px; text-decoration: none; }
+.button.alt { background: #fffdf9; color: var(--indigo); }
+.button:hover, .button:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
 </style>
 </head>
 <body>
-<nav aria-label="Product"><span aria-current="page">Home</span><a href="docs/index.html">Docs</a><a href="app/index.html">App</a></nav>
+<nav aria-label="Product">
+  <span aria-current="page">Home</span>
+  <a href="docs/index.html">Docs</a>
+  <a href="app/index.html">App</a>
+</nav>
 <main>
-<h1>Recipe ripper</h1>
-<p>One sentence on who it is for and the problem it solves.</p>
-<p class="actions"><a class="button" href="docs/index.html">View the docs</a><a class="button" href="app/index.html">Open the app</a></p>
+<h1>Reciply</h1>
+<p class="lead">You saved dozens of recipes on Instagram and can never find the one you want.
+  Reciply finds it by what's in your fridge.</p>
+<p class="actions"><a class="button" href="app/index.html">Open the app</a>
+  <a class="button alt" href="docs/index.html">View the docs</a></p>
 </main>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Recipe Ripper
+# Reciply
 
 Search your saved Instagram recipes by ingredient. Upload `saved_posts.html` from your Instagram
 data export and ask "I have salmon in the fridge". Files are read in the browser only.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recipe Ripper</title>
+<title>Reciply</title>
 <style>
 :root { color-scheme: light dark; --accent: #0a5c36; }
 body { font: 1.1rem/1.6 system-ui, sans-serif; margin: 0; padding: 1rem; }
@@ -20,7 +20,7 @@ nav [aria-current] { font-weight: 700; }
 <body>
 <nav aria-label="Product"><a href="../index.html">Home</a><span aria-current="page">Docs</span><a href="../app/index.html">App</a></nav>
 <main>
-<h1>Recipe Ripper</h1>
+<h1>Reciply</h1>
 <h2>User and problem</h2>
 <p>A home cook who saves dozens of recipe reels and posts on Instagram. When they open the
 fridge and see salmon, they cannot remember which saved post had the salmon recipe. Instagram
@@ -37,7 +37,7 @@ a link back to the post and the recipe text from its caption.</p>
 </ul>
 <h2>Main journey</h2>
 <ol>
-<li>Open Recipe Ripper and read the short guide to downloading Instagram data.</li>
+<li>Open Reciply and read the short guide to downloading Instagram data.</li>
 <li>Upload <code>saved_posts.html</code> from the export (it is read in the browser and never leaves it).</li>
 <li>See a feed of saved posts, with recipe-like captions marked.</li>
 <li>Type &quot;I have salmon in the fridge&quot; in the search box.</li>
@@ -65,8 +65,8 @@ embeds do not load reliably); saving favourites; recipe de-duplication; AI searc
 <li>Everything works on a phone and with the keyboard only.</li>
 </ol>
 <h2>Accessibility</h2>
-<p>Large tap targets, visible focus, labelled search box and file input, errors announced in
-text, and colours with enough contrast on the dark theme.</p>
+<p>Warm light theme with large tap targets, visible focus, a labelled search box and file
+input, errors announced in text, and dark text on light cards for strong contrast.</p>
 <h2>Publishing</h2>
 <p>Static site on GitHub Pages, public, no cost. Sample data for demos is fictional only; real
 exports stay on the user&#39;s device.</p>
@@ -77,7 +77,8 @@ exports stay on the user&#39;s device.</p>
 <ul>
 <li>Date: 2026-12-01. Tester: AI assistant (not a peer test). Task: find a salmon recipe and open
 the original post, using the sample data.</li>
-<li>Checks 1 to 4 passed. The phone-and-keyboard check (now check 6) passed for labelled controls and keyboard order.</li>
+<li>Checks 1 to 4 passed. The phone-and-keyboard check (now check 6) passed for labelled
+controls and keyboard order.</li>
 <li>Finding: sample cards linked to made-up Instagram addresses, so &quot;open the original post&quot;
 led to a dead page.</li>
 <li>Fix: sample posts now say there is no real link to open. Real exports are unchanged.</li>

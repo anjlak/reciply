@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recipe Ripper</title>
+<title>Reciply</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cards.css">
+<link rel="stylesheet" href="sheet.css">
 </head>
 <body>
 <nav aria-label="Product">
@@ -14,8 +15,11 @@
   <span aria-current="page">App</span>
 </nav>
 <header class="hero">
-  <h1 class="logo"><span class="mark" aria-hidden="true">R</span>Recipe Ripper</h1>
-  <p>Rip the recipes out of your Instagram saves. Tell us what's in the fridge.</p>
+  <h1 class="logo">
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"
+      stroke-width="2.4"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6.5"/></svg>
+    Reciply</h1>
+  <p>Your saved Instagram recipes, found by what's in your fridge.</p>
 </header>
 <main>
   <section class="panel" aria-labelledby="up-h">
@@ -54,7 +58,7 @@
     <form id="form" role="search">
       <label for="q" class="sr">Ingredients you have</label>
       <input id="q" type="search" autocomplete="off" placeholder="I have salmon in the fridge">
-      <button type="submit" class="go">Rip it</button>
+      <button type="submit" class="go">Find recipes</button>
     </form>
     <div id="ideas" class="ideas" aria-label="Ingredient ideas"></div>
     <p id="count" role="status" aria-live="polite"></p>
