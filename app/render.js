@@ -29,10 +29,12 @@
       hasRecipe ? "Recipe in caption" : "Full recipe not in caption"));
     article.append(head, captionNode(post.caption, terms));
     const href = safeUrl(post.url);
-    if (!hasRecipe) {
+    if (!hasRecipe && !post.sample) {
       article.append(el("p", "hint", "The cook kept the recipe on the post. Open it to see more."));
     }
-    if (href) {
+    if (post.sample) {
+      article.append(el("p", "hint", "Sample post: there is no real Instagram link to open."));
+    } else if (href) {
       const link = el("a", "open", "Open the original post");
       link.href = href;
       link.target = "_blank";

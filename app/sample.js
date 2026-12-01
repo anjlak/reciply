@@ -1,6 +1,7 @@
 // SAMPLE DATA: fictional posts and cooks, for trying the app without an export.
 (function (root) {
   const u = (id) => "https://www.instagram.com/reel/" + id + "/";
+  const mark = (p) => ({ ...p, sample: true });
   const SAMPLE_POSTS = [
     { url: u("SAMPLE0001"), owner: "sample.cook.sam", name: "Sample Sam", savedAt: "Sample",
       caption: "Lemon butter salmon, 15 minutes!\n\nIngredients:\n2 salmon fillets\n" +
@@ -16,7 +17,7 @@
         "2 tsp curry powder, 1 cup coconut milk.\nSimmer everything for 20 minutes." },
     { url: u("SAMPLE0005"), owner: "sample.travel.tia", name: "Sample Tia", savedAt: "Sample",
       caption: "Our trip to the coast. Best sunsets ever." },
-  ];
+  ].map(mark);
   const api = { SAMPLE_POSTS };
   if (typeof module !== "undefined") module.exports = api;
   else root.RR = Object.assign(root.RR || {}, api);
