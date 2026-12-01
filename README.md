@@ -13,3 +13,6 @@ Instagram's data export has no pictures, so Reciply shows plain covers until you
 `scripts/reciply-thumbnails.mjs` (published as `tools/reciply-thumbnails.mjs`) saves a picture for
 each saved post into a folder on your computer, slowly, and can be stopped and run again. Choose
 that folder on the Import screen. The pictures are shrunk and kept in your browser only.
+
+To skip the upload steps, run `node reciply-local.mjs` (published as `tools/reciply-local.mjs`).
+It serves the app on this computer only and opens it with your posts and pictures loaded.

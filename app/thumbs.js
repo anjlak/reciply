@@ -23,7 +23,12 @@
   }
 
   async function shrink(file) {
-    const bitmap = await createImageBitmap(file);
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file, { resizeWidth: 360, resizeQuality: "medium" });
+    } catch (error) {
+      bitmap = await createImageBitmap(file);
+    }
     const scale = Math.min(1, 360 / bitmap.width);
     const canvas = document.createElement("canvas");
     canvas.width = Math.round(bitmap.width * scale);

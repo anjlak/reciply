@@ -19,7 +19,15 @@
       el("code", "", "reciply-thumbnails"), " in your home folder. You can stop it and run it",
       " again later.");
     item("Choose that folder below.");
-    how.append(list, el("p", "hint", "The helper only fetches pictures for your own saved posts."));
+    const shortcut = el("a", "", "reciply-local.mjs");
+    shortcut.href = "../tools/reciply-local.mjs";
+    shortcut.download = "reciply-local.mjs";
+    const quick = el("p", "hint");
+    quick.append("Shortcut: save ", shortcut, " in the same folder and run ",
+      el("code", "", "node reciply-local.mjs"), ". It opens Reciply with your posts and pictures",
+      " already loaded.");
+    how.append(list, el("p", "hint", "The helper only fetches pictures for your own saved posts."),
+      quick);
     return how;
   }
 
