@@ -42,12 +42,13 @@
     return urls.size;
   }
 
-  async function addFiles(files, wantedCodes) {
+  async function addFiles(files, wantedCodes, onProgress) {
     const made = [];
-    for (const file of files) {
+    const fits = files.filter((f) => wantedCodes.has(root.RR.codeFromFile(f.name)));
+    for (const file of fits) {
       const code = root.RR.codeFromFile(file.name);
-      if (!code || !wantedCodes.has(code)) continue;
       try { made.push([code, await shrink(file)]); } catch (error) { /* unreadable picture */ }
+      if (onProgress) onProgress(made.length, fits.length);
     }
     const put = (s) => made.forEach(([code, blob]) => s.put(blob, code));
     if (made.length) await run("readwrite", put);

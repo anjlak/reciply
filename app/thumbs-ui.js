@@ -43,14 +43,25 @@
       return;
     }
     status.textContent = "Adding thumbnails...";
-    const n = await root.RR.thumbs.addFiles(files, wanted);
-    document.dispatchEvent(new Event("reciply:thumbs"));
-    if (!n) status.textContent = "No pictures matched. Choose the folder the helper made.";
+    const progress = (done, total) => {
+      status.textContent = `Adding thumbnails: ${done} of ${total}`;
+    };
+    try {
+      const n = await root.RR.thumbs.addFiles(files, wanted, progress);
+      document.dispatchEvent(new Event("reciply:thumbs"));
+      if (!n) status.textContent = "No pictures matched. Choose the folder the helper made.";
+    } catch (error) {
+      status.textContent = "Couldn't add thumbnails here. Try Chrome or Edge on a computer.";
+    }
   }
 
   function show() {
     const n = root.RR.thumbCount();
-    status.textContent = n ? `${n} thumbnails remembered on this device.` : "";
+    const posts = root.RR.getPosts();
+    const matched = posts.filter((p) => root.RR.thumbUrl(root.RR.code(p.url))).length;
+    status.textContent = !n ? "" : posts.length
+      ? `${matched} of ${posts.length} saved posts have a thumbnail. Remembered on this device.`
+      : `${n} thumbnails remembered on this device.`;
   }
 
   const box = el("div", "thumbs-box");

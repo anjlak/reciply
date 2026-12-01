@@ -74,12 +74,17 @@
     return { terms, marks, results };
   }
 
+  function recent(posts, count) {
+    return posts.slice(0, count).map((post) => (
+      { post, hits: [], score: 0, hasRecipe: hasRecipe(post.caption) }));
+  }
+
   function highlight(text, terms) {
     const parts = text.match(/[\p{L}\p{N}]+|[^\p{L}\p{N}]+/gu) || [];
     return parts.map((part) => ({ text: part, hit: terms.includes(stem(part)) }));
   }
 
-  const api = { search, queryTerms, hasRecipe, highlight, stem };
+  const api = { search, queryTerms, hasRecipe, highlight, stem, recent };
   if (typeof module !== "undefined") module.exports = api;
   else root.RR = Object.assign(root.RR || {}, api);
 })(typeof self !== "undefined" ? self : globalThis);

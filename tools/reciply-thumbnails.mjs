@@ -57,10 +57,11 @@ for (const [id, link] of todo) {
     failed += 1; streak += 1;
     console.log(`[${row}/${todo.length}] skipped ${id}: ${error.message}`);
     if (error.stop || streak >= 10) {
-      console.log("Instagram wants us to slow down. Stopping. Run it again later to carry on.");
+      console.log("Instagram asked us to slow down, so we stopped. Run the same command again");
+      console.log("in an hour or so. Pictures already saved are kept and it carries on.");
       break;
     }
   }
-  await sleep(2500);
+  await sleep(6000);
 }
 console.log(`Done. ${saved} new, ${kept} already there, ${failed} unavailable. Folder: ${out}`);
