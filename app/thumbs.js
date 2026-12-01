@@ -37,12 +37,20 @@
     return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.82));
   }
 
+  function drop(code) {
+    if (urls.has(code)) URL.revokeObjectURL(urls.get(code));
+    urls.delete(code);
+  }
+
+  // Safe to run twice at once: pictures already shown keep their address.
   async function refresh() {
     try {
       const out = await run("readonly", (s) => ({ keys: s.getAllKeys(), vals: s.getAll() }));
-      for (const url of urls.values()) URL.revokeObjectURL(url);
-      urls.clear();
-      out.keys.result.forEach((key, i) => urls.set(key, URL.createObjectURL(out.vals.result[i])));
+      const keys = out.keys.result;
+      for (const code of [...urls.keys()]) if (!keys.includes(code)) drop(code);
+      keys.forEach((code, i) => {
+        if (!urls.has(code)) urls.set(code, URL.createObjectURL(out.vals.result[i]));
+      });
     } catch (error) { /* storage blocked: tiles keep their plain covers */ }
     return urls.size;
   }
@@ -57,6 +65,7 @@
     }
     const put = (s) => made.forEach(([code, blob]) => s.put(blob, code));
     if (made.length) await run("readwrite", put);
+    made.forEach(([code]) => drop(code));
     await refresh();
     return made.length;
   }
