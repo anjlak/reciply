@@ -1,0 +1,30 @@
+#form { display: flex; gap: 0.5rem; }
+#q { flex: 1; min-width: 0; font: inherit; padding: 0.8rem 1rem; border-radius: 999px;
+  border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+#q:focus { border-color: var(--pink); }
+.go { border: 0; border-radius: 999px; padding: 0 1.4rem; font: inherit; font-weight: 700;
+  color: #fff; background: var(--grad); cursor: pointer; min-height: 3rem; }
+.go:hover { filter: brightness(1.08); }
+.ideas { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.9rem 0.2rem 0.4rem; }
+.chip { flex: none; font: inherit; font-size: 0.95rem; cursor: pointer; color: var(--ink);
+  background: var(--card); border: 2px solid transparent; border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  background-image: linear-gradient(var(--card), var(--card)), var(--grad);
+  background-origin: border-box; background-clip: padding-box, border-box; min-height: 2.5rem; }
+.chip:hover { transform: translateY(-2px); }
+.feed { display: grid; gap: 1rem; margin-top: 0.6rem; }
+.post { border: 1px solid var(--line); border-radius: 1rem; padding: 1rem;
+  background: var(--card); }
+.post-head { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+.avatar { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; color: #fff; background: var(--grad); flex: none; }
+.who { display: grid; line-height: 1.25; flex: 1; min-width: 8rem; }
+.who small { color: var(--muted); }
+.badge { font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px;
+  border: 1.5px solid currentColor; }
+.badge.ok { color: var(--ok); } .badge.teaser { color: var(--warn); }
+.caption { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.8rem 0; max-height: 18rem;
+  overflow-y: auto; }
+mark { background: var(--mark); color: inherit; border-radius: 0.2em; padding: 0 0.1em; }
+.open { display: inline-block; font-weight: 700; color: var(--pink); padding: 0.5rem 0;
+  min-height: 2.5rem; }

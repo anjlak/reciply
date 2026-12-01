@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe ripper</title>
+<style>
+:root { color-scheme: light dark; --accent: #0a5c36; }
+body { font: 1.1rem/1.6 system-ui, sans-serif; margin: 0; padding: 1rem; }
+main, nav { max-width: 40rem; margin: 0 auto; }
+nav { display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #8884; }
+nav a, nav [aria-current] { padding: 0.5rem 0; }
+nav [aria-current] { font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.button { background: var(--accent); color: #fff; padding: 0.9rem 1.4rem; font-weight: 600;
+  border-radius: 0.5rem; text-decoration: none; }
+.button:hover, .button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<nav aria-label="Product"><span aria-current="page">Home</span><a href="docs/index.html">Docs</a><a href="app/index.html">App</a></nav>
+<main>
+<h1>Recipe ripper</h1>
+<p>One sentence on who it is for and the problem it solves.</p>
+<p class="actions"><a class="button" href="docs/index.html">View the docs</a><a class="button" href="app/index.html">Open the app</a></p>
+</main>
+</body>
+</html>

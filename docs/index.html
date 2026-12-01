@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Ripper</title>
+<style>
+:root { color-scheme: light dark; --accent: #0a5c36; }
+body { font: 1.1rem/1.6 system-ui, sans-serif; margin: 0; padding: 1rem; }
+main, nav { max-width: 40rem; margin: 0 auto; }
+nav { display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #8884; }
+nav a, nav [aria-current] { padding: 0.5rem 0; }
+nav [aria-current] { font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.button { background: var(--accent); color: #fff; padding: 0.9rem 1.4rem; font-weight: 600;
+  border-radius: 0.5rem; text-decoration: none; }
+.button:hover, .button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<nav aria-label="Product"><a href="../index.html">Home</a><span aria-current="page">Docs</span><a href="../app/index.html">App</a></nav>
+<main>
+<h1>Recipe Ripper</h1>
+<h2>User and problem</h2>
+<p>A home cook who saves dozens of recipe reels and posts on Instagram. When they open the
+fridge and see salmon, they cannot remember which saved post had the salmon recipe. Instagram
+search does not look inside saved posts, so the recipes are effectively lost.</p>
+<h2>Outcome</h2>
+<p>They type what they have (&quot;salmon&quot;) and within seconds see every saved post that matches, with
+a link back to the post and the recipe text from its caption.</p>
+<h2>Assumptions to test</h2>
+<ul>
+<li>Most users can request their Instagram data in HTML format and find <code>saved_posts.html</code>.</li>
+<li>Enough saved captions contain real ingredients to make ingredient search useful.</li>
+<li>Many captions are only teasers (&quot;comment recipe for the link&quot;); users still want those listed.</li>
+<li>A plain keyword match on the caption is good enough for a first release.</li>
+</ul>
+<h2>Main journey</h2>
+<ol>
+<li>Open Recipe Ripper and read the short guide to downloading Instagram data.</li>
+<li>Upload <code>saved_posts.html</code> from the export (it is read in the browser and never leaves it).</li>
+<li>See a feed of saved posts, with recipe-like captions marked.</li>
+<li>Type &quot;I have salmon in the fridge&quot; in the search box.</li>
+<li>See matching posts as cards: owner, recipe from the caption, and a link to the post.</li>
+<li>Open the link to watch the original post.</li>
+</ol>
+<h2>First release</h2>
+<ul>
+<li>In: <strong>Upload guide and file upload</strong>: nothing else works without the user&#39;s own data.</li>
+<li>In: <strong>Ingredient search</strong>: the core job, matched on caption text, ignoring filler words.</li>
+<li>In: <strong>Result cards</strong>: owner, caption recipe, post link, and a &quot;full recipe not in caption&quot;
+badge on teaser posts.</li>
+<li>Left out: accounts and servers (privacy, and static hosting has no backend); reading the
+full zip; photo and video thumbnails; saving favourites; recipe de-duplication; AI search.</li>
+</ul>
+<h2>Checks</h2>
+<ol>
+<li>Uploading a valid <code>saved_posts.html</code> shows the number of saved posts found.</li>
+<li>Uploading a wrong file shows a clear error and lets the user try again.</li>
+<li>Searching &quot;salmon&quot; lists the saved posts whose caption mentions salmon, each with a link.</li>
+<li>A result with a real recipe shows the caption text; a teaser shows the badge.</li>
+<li>Everything works on a phone and with the keyboard only.</li>
+</ol>
+<h2>Accessibility</h2>
+<p>Large tap targets, visible focus, labelled search box and file input, errors announced in
+text, and colours with enough contrast in light and dark mode.</p>
+<h2>Publishing</h2>
+<p>Static site on GitHub Pages, public, no cost. Sample data for demos is fictional only; real
+exports stay on the user&#39;s device.</p>
+<h2>Next improvement</h2>
+<p>Read the whole export zip in the browser and show post thumbnails.</p>
+<h2>Test log</h2>
+<p>Not tested yet.</p>
+
+<p class="actions"><a class="button" href="../app/index.html">Open the app</a></p>
+</main>
+</body>
+</html>
