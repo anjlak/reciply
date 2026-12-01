@@ -1,7 +1,7 @@
 // SAMPLE DATA: fictional posts and cooks, for trying the app without an export.
 (function (root) {
   const u = (id) => "https://www.instagram.com/reel/" + id + "/";
-  const mark = (p) => ({ ...p, sample: true });
+  const mark = (p) => (p.real ? p : { ...p, sample: true });
   const SAMPLE_POSTS = [
     { url: u("SAMPLE0001"), owner: "sample.cook.sam", name: "Sample Sam", savedAt: "Sample",
       caption: "Lemon butter salmon, 15 minutes!\n\nIngredients:\n2 salmon fillets\n" +
@@ -15,6 +15,13 @@
     { url: u("SAMPLE0004"), owner: "sample.bowls.bea", name: "Sample Bea", savedAt: "Sample",
       caption: "Chickpea tomato curry\n\nIngredients: 1 tin chickpeas, 2 tomatoes, 1 onion, " +
         "2 tsp curry powder, 1 cup coconut milk.\nSimmer everything for 20 minutes." },
+    { url: u("De_x6PNS_bm"), owner: "sakarasaathamum_vadakarium", name: "Real public reel",
+      savedAt: "Real reel", real: true,
+      caption: "Tomato rasam, a quick recipe\n\nIngredients: 4 tomatoes, 1 tbsp pepper, " +
+        "1 tbsp cumin, 5 garlic cloves, 2 inch ginger, 1 tbsp oil, 1 tsp mustard, " +
+        "1 tsp turmeric.\n" +
+        "Method: boil the tomatoes 5 minutes, make a coarse paste, then temper and simmer.\n\n" +
+        "(Short summary. This is a real public reel, so the video plays.)" },
     { url: u("SAMPLE0005"), owner: "sample.travel.tia", name: "Sample Tia", savedAt: "Sample",
       caption: "Our trip to the coast. Best sunsets ever." },
   ].map(mark);

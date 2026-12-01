@@ -10,14 +10,42 @@
     return box;
   }
 
+  function player(embed) {
+    const frame = document.createElement("iframe");
+    frame.src = embed;
+    frame.title = "Instagram video";
+    frame.setAttribute("allow", "autoplay; encrypted-media; fullscreen");
+    frame.setAttribute("allowfullscreen", "");
+    frame.setAttribute("sandbox",
+      "allow-scripts allow-same-origin allow-popups allow-presentation");
+    return frame;
+  }
+
+  function media(post, embed) {
+    const cover = RR.cover(post, true);
+    const play = RR.el("button", "play-big");
+    play.type = "button";
+    play.setAttribute("aria-label", "Play video");
+    play.append(RR.el("span", "tri", "▶"), RR.el("span", "", "Play video"));
+    play.addEventListener("click", () => {
+      if (!embed) return play.replaceWith(RR.el("p", "no-video",
+        "Sample post: there is no real video. Upload your own export to play real reels."));
+      $("d-media").replaceChildren(player(embed));
+      $("d-note2").hidden = false;
+    });
+    return [cover, play];
+  }
+
   function show(result, terms) {
     const { post, hasRecipe } = result;
     const link = post.sample ? null : RR.safeUrl(post.url);
+    const embed = post.sample ? null : RR.embedUrl(post.url);
+    $("d-note2").hidden = true;
     $("d-title").textContent = RR.title(post.caption);
     $("d-by").textContent = "@" + (post.owner || "unknown");
     $("d-badge").replaceChildren(RR.badge(hasRecipe));
     $("d-cap").replaceChildren(captionNode(post.caption, terms));
-    $("d-media").replaceChildren(RR.cover(post, true));
+    $("d-media").replaceChildren(...media(post, embed));
     $("d-note").hidden = !post.sample;
     const where = $("d-link");
     where.replaceChildren();
